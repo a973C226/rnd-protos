@@ -1,4 +1,4 @@
-module github.com/a973C226/rnd/protos
+module github.com/a973C226/rnd-protos
 
 go 1.25.7
 

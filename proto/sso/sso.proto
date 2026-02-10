@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package auth;
+
+option go_package = "tuzov.sso.v1;ssov1";
+
+service Auth {
+  rpc Register (RegisterRequest) returns (RegisterResponse);
+  rpc Login (LogingRequest) returns (LoginResponse);
+  rpc IsAdmin (IsAdminRequest) returns (IsAdminResponse);
+}
+
+message RegisterRequest {
+  string Email = 1;
+  string Password = 2;
+}
+
+message RegisterResponse {
+  int64 UserID = 1;
+}
+
+message LogingRequest {
+  string Email = 1;
+  string Password = 2;
+  int32 AppID = 3;
+}
+
+message LoginResponse {
+  string Token = 1;
+}
+
+message IsAdminRequest {
+  int64 UserID = 1;
+}
+
+message IsAdminResponse {
+  bool IsAdmin = 1;
+}
